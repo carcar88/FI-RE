@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Resep Favoritku</title>
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <div class="back-arrow">
+          <img
+            src="../Assets/Back Arrow.png"
+            alt="Arrow"
+            class="back-arrow"
+            onclick="goBack()" />
+        </div>
+        <h1 class="title">Resep Favoritku</h1>
+        <p class="subtitle">Yuk masak makanan kesukaanmu hari ini!</p>
+      </div>
+
+      <div class="search-container">
+        <input type="text" class="search-input" placeholder="Cari resep" />
+        <img src="../Assets/Search.png" alt="Search" class="search-icon" />
+      </div>
+
+      <div class="recipe-list" id="favorites-list">
+        <!-- Resep favorit akan ditampilkan di sini -->
+      </div>
+    </div>
+
+    <script type="module" src="../Script/bookmark.js"></script>
+    <script src="../Script/search.js"></script>
+  </body>
+</html>

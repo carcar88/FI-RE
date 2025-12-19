@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FI:RE Dashboard</title>
+    <link rel="stylesheet" href="../css/dashboard.css" />
+  </head>
+  <body>
+    <div class="container">
+      <!-- HEADER -->
+      <header class="header">
+        <div class="brand-row">
+          <img
+            src="../Assets/logoririn-removebg-preview.png"
+            class="fire-icon"
+            alt="FI:RE logo" />
+          <span class="brand-name">FI:RE</span>
+        </div>
+
+        <h1 class="greeting">Hai, <span>FIRends!</span></h1>
+        <p class="subtitle">Udah siap masak hari ini?</p>
+      </header>
+
+      <!-- CATEGORY GRID -->
+      <div class="category-grid">
+        <div class="category-card">
+          <div class="category-icon">
+            <img
+              src="../Assets/cat_veggies.png"
+              alt="Vegetables"
+              class="icon-pic" />
+          </div>
+          <p class="category-title">Sayur</p>
+          <p class="category-items" id="jumlah-sayur">0 bahan</p>
+        </div>
+        <div class="category-card">
+          <div class="category-icon">
+            <img src="../Assets/cat_fruit.png" alt="Fruits" class="icon-pic" />
+          </div>
+          <p class="category-title">Buah</p>
+          <p class="category-items" id="jumlah-buah">0 bahan</p>
+        </div>
+        <div class="category-card">
+          <div class="category-icon">
+            <img src="../Assets/cat_frozen.png" alt="Frozen" class="icon-pic" />
+          </div>
+          <p class="category-title">Daging</p>
+          <p class="category-items" id="jumlah-daging">0 bahan</p>
+        </div>
+        <div class="category-card">
+          <div class="category-icon">
+            <img
+              src="../Assets/cat_seafood.png"
+              alt="Seafood"
+              class="icon-pic" />
+          </div>
+          <p class="category-title">Seafood</p>
+          <p class="category-items" id="jumlah-seafood">0 bahan</p>
+        </div>
+        <div class="category-card">
+          <div class="category-icon">
+            <img
+              src="../Assets/cat_staples.png"
+              alt="Staples"
+              class="icon-pic" />
+          </div>
+          <p class="category-title">Karbohidrat</p>
+          <p class="category-items" id="jumlah-karbohidrat">0 bahan</p>
+        </div>
+        <div class="category-card">
+          <div class="category-icon">
+            <img src="../Assets/cat_dairy.png" alt="Dairy" class="icon-pic" />
+          </div>
+          <p class="category-title">Produk Susu</p>
+          <p class="category-items" id="jumlah-produk-susu">0 bahan</p>
+        </div>
+        <div class="category-card">
+          <div class="category-icon">
+            <img
+              src="../Assets/cat_condiment.png"
+              alt="Condiment"
+              class="icon-pic" />
+          </div>
+          <p class="category-title">Bumbu</p>
+          <p class="category-items" id="jumlah-bumbu">0 bahan</p>
+        </div>
+        <div
+          class="category-card"
+          onclick="window.location.href='./pantry.html'">
+          <div class="category-icon">
+            <img src="../Assets/cat_more.png" alt="More" class="icon-pic" />
+          </div>
+          <p class="category-title">Lainnya</p>
+          <p class="category-items" id="jumlah-lainnya">0 bahan</p>
+        </div>
+      </div>
+
+      <!-- RECOMMENDATION -->
+      <div
+        class="section-title"
+        onclick="window.location.href='./rekomendasi_resep.html'">
+        REKOMENDASI HARI INI
+      </div>
+
+      <div class="recipe-item">
+        <p style="text-align: center; padding: 20px; color: gray">
+          Memuat rekomendasi...
+        </p>
+      </div>
+
+      <!-- <div class="recipe-item" id="recipe-nasi-goreng-kampung">
+        <div class="stock-status" style="display: none">Ada di stok</div>
+        <div class="stock-status" style="display: none">Tidak ada di stok</div>
+
+        <img
+          src="../Assets/Nasi Goreng Kampung.png"
+          alt="Nasi Goreng Kampung"
+          class="recipe-image" />
+        <div class="recipe-content">
+          <div class="recipe-header">
+            <h3 class="recipe-title">Nasi Goreng Kampung</h3>
+            <img
+              src="../Assets/Unsave Bookmark.png"
+              alt="Bookmark"
+              class="bookmark-icon"
+              onclick="toggleFavorite(this, 'nasi-goreng-kampung', 'Nasi Goreng Kampung', 'Assets/Nasi Goreng Kampung.png', 'Assets/Checkmark Ijo.png', 'Bahan lengkap', 'lengkap')"
+              id="bookmark-nasi-goreng-kampung" />
+          </div>
+          <div class="recipe-footer">
+            <div class="recipe-status lengkap">
+              <img
+                src="../Assets/Checkmark Ijo.png"
+                alt="Checkmark"
+                class="check-icon" />
+              Bahan lengkap
+            </div>
+            <img
+              src="../Assets/Next Arrow.png"
+              alt="Arrow"
+              class="arrow-icon"
+              onclick="goToRecipeDetail('Nasi Goreng Kampung')" />
+          </div>
+        </div>
+      </div> -->
+
+      <div class="button-container">
+        <a href="./rekomendasi_resep.html" class="view-more-btn">
+          Lihat Selengkapnya <span class="arrow">&rarr;</span>
+        </a>
+      </div>
+
+      <!-- MENU -->
+      <div class="section-title">MENU</div>
+
+      <section class="bottom-menu">
+        <div
+          class="menu-card"
+          onclick="window.location.href='./resep_favorit.html'">
+          <img
+            src="../Assets/menu_bookmark.png"
+            class="menu-icon"
+            alt="Resep Favorit" />
+          <div class="menu-name">Resep Favorit</div>
+        </div>
+
+        <div
+          class="menu-card"
+          onclick="window.location.href='./cari_resep.html'">
+          <img
+            src="../Assets/menu_search.png"
+            class="menu-icon"
+            alt="Cari Resep" />
+          <div class="menu-name">Cari Resep</div>
+        </div>
+
+        <div class="menu-card" onclick="window.location.href='./pantry.html'">
+          <img
+            src="../Assets/menu_basket.png"
+            class="menu-icon"
+            alt="Tambah Stok" />
+          <div class="menu-name">Pantry</div>
+        </div>
+      </section>
+    </div>
+
+    <script type="module" src="../Script/dashboard.js"></script>
+    <script type="module" src="../Script/bookmark.js"></script>
+    <script>
+      function goToRecipeDetail(recipeTitle) {
+        const recipeId = recipeTitle.toLowerCase().replace(/\s+/g, "-");
+        window.location.href = `recipe_screen.html?recipe=${recipeId}`;
+      }
+    </script>
+  </body>
+</html>

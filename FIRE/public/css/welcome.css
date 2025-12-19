@@ -1,0 +1,89 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+    Ubuntu, Cantarell, sans-serif;
+  background: #1a1a1a;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.splash-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  max-width: 480px;
+  width: 100%;
+  background: #fff8f8;
+  padding: 20px;
+  box-shadow: 0 0 50px rgba(0, 0, 0, 0.3);
+}
+
+.logo-wrapper {
+  text-align: center;
+  animation: fadeInScale 1s ease-out;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.fire-icon {
+  width: 3.5rem;
+  height: 3.5rem;
+  object-fit: contain;
+  animation: flicker 2s ease-in-out infinite;
+}
+
+.brand-name {
+  font-size: 3.5rem;
+  color: #b8342c;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes flicker {
+  0%,
+  100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+  50% {
+    transform: scale(1.05);
+    filter: brightness(1.2);
+  }
+}
+
+@media (max-width: 480px) {
+  .fire-icon {
+    width: 3rem;
+    height: 3rem;
+  }
+
+  .brand-name {
+    font-size: 3rem;
+  }
+}

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Detail Resep</title>
+    <link rel="stylesheet" href="../css/recipe_screen.css" />
+  </head>
+  <body>
+    <div class="container detail-page">
+      <div class="header detail-page">
+        <div class="back-arrow" onclick="goBack()">
+          <img src="../Assets/Back Arrow.png" alt="Back" class="back-arrow" />
+        </div>
+      </div>
+
+      <div class="recipe-header-section">
+        <div class="recipe-info">
+          <h1 class="recipe-title" id="recipeTitle">Memuat...</h1>
+          <div class="info-item">
+            <span class="recipe-status" id="overallStatus">...</span>
+          </div>
+
+          <div class="info-item bookmark-row">
+            <img
+              src="../Assets/Unsave Bookmark.png"
+              alt="Bookmark"
+              class="bookmark-icon detail-page"
+              id="bookmarkBtn" />
+          </div>
+        </div>
+
+        <div class="recipe-image-container">
+          <img
+            src="../Assets/placeholder.svg"
+            alt="Recipe Image"
+            class="recipe-image"
+            id="recipeImage" />
+        </div>
+      </div>
+
+      <div class="section-title">Bahan</div>
+      <div class="ingredients-list" id="ingredientsList">
+        <p style="text-align: center; color: gray">Memuat bahan...</p>
+      </div>
+
+      <div class="section-title">Tata Cara</div>
+      <div class="instructions-container" id="instructionsContainer">
+        <p style="text-align: center; color: gray">Memuat langkah...</p>
+      </div>
+    </div>
+
+    <script type="module" src="../Script/recipe_screen.js"></script>
+
+    <script>
+      function goBack() {
+        window.history.back();
+      }
+    </script>
+  </body>
+</html>

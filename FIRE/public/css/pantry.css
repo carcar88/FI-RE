@@ -1,0 +1,378 @@
+@font-face {
+  font-family: "Montserrat";
+  src: url("../Montserrat/static/Montserrat-Regular.ttf") format("truetype");
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Montserrat";
+  src: url("../Montserrat/static/Montserrat-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+}
+
+@font-face {
+  font-family: "Montserrat";
+  src: url("../Montserrat/static/Montserrat-Bold.ttf") format("truetype");
+  font-weight: 700;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  background-color: #fff8f8;
+  color: #000000;
+}
+
+.index-mode,
+.edit-mode {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.header {
+  padding: 16px;
+  background-color: #fff8f8;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.header-top {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.back-btn {
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: #d32f2f;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.back-btn:hover {
+  opacity: 0.8;
+}
+
+.header-content {
+  margin-left: 0;
+}
+
+.header-content h1 {
+  font-size: 28px;
+  font-weight: 700;
+  color: #b13324;
+  margin-bottom: 4px;
+}
+
+.header-content p {
+  font-size: 14px;
+  color: #000000;
+}
+
+.pantry-content {
+  flex: 1;
+  padding: 16px;
+  overflow-y: auto;
+}
+
+.category {
+  margin-bottom: 32px;
+}
+
+.category-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  cursor: pointer;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #333333;
+}
+
+.category-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+}
+
+.arrow {
+  width: 20px;
+  height: 20px;
+  filter: invert(23%) sepia(76%) saturate(2280%) hue-rotate(358deg)
+    brightness(99%) contrast(105%);
+  transition: transform 0.3s ease;
+}
+
+.arrow.rotated {
+  transform: rotate(180deg);
+}
+
+.item-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.item-list.collapsed-list {
+  display: none;
+}
+
+.item-card {
+  background-color: white;
+  border-radius: 8px;
+  padding: 12px;
+  text-align: center;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  transition: box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.item-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.item-card img {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  margin-bottom: 8px;
+}
+
+.item-card h3 {
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 4px;
+  color: #333;
+}
+
+.item-card p {
+  font-size: 11px;
+  color: #e2732e;
+  margin-bottom: 4px;
+}
+
+.item-card span {
+  font-size: 11px;
+  color: #999;
+}
+
+.edit-card {
+  position: relative;
+}
+
+.remove-btn {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 32px;
+  height: 32px;
+  background-color: #d32f2f;
+  color: white;
+  border: 2px solid white;
+  border-radius: 50%;
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  font-weight: 700;
+}
+
+.remove-btn:hover {
+  background-color: #b71c1c;
+  transform: scale(1.1);
+}
+
+.quantity-control {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 6px 0;
+}
+
+.quantity-control button {
+  background-color: transparent;
+  border: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  color: #d32f2f;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.quantity-control button:hover {
+  opacity: 0.8;
+}
+
+.quantity-control span {
+  font-size: 12px;
+  font-weight: 600;
+  min-width: 50px;
+  color: #666;
+}
+
+.footer {
+  display: flex;
+  gap: 12px;
+  padding: 16px;
+  background-color: #fff8f8;
+  border-top: 1px solid #e0e0e0;
+  justify-content: space-between;
+}
+
+.edit-btn,
+.add-btn {
+  flex: 1;
+  padding: 12px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  border: 2px solid #e2732e;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.edit-btn {
+  background-color: white;
+  color: #e2732e;
+  font-weight: 700;
+}
+
+.edit-btn:hover {
+  background-color: #fef5f4;
+}
+
+.add-btn {
+  background-color: #b13324;
+  color: white;
+  border-color: #b13324;
+}
+
+.add-btn:hover {
+  background-color: #b71c1c;
+}
+
+.save-btn {
+  background-color: transparent;
+  color: #eb6325;
+}
+
+.save-btn {
+  flex: 1;
+  padding: 12px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  border: 2px solid #eb6325;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.save-btn:hover {
+  background-color: #fef5f4;
+}
+
+@media (max-width: 768px) {
+  .item-list {
+    gap: 12px;
+  }
+
+  .item-card {
+    padding: 10px;
+  }
+
+  .item-card img {
+    width: 70px;
+    height: 70px;
+  }
+
+  .item-card h3 {
+    font-size: 13px;
+  }
+
+  .item-card p {
+    font-size: 11px;
+  }
+
+  .item-card span {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 640px) {
+  .item-list {
+    gap: 10px;
+  }
+
+  .item-card {
+    padding: 8px;
+  }
+
+  .item-card img {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 4px;
+  }
+
+  .item-card h3 {
+    font-size: 12px;
+    margin-bottom: 2px;
+  }
+
+  .item-card p {
+    font-size: 10px;
+    margin-bottom: 2px;
+  }
+
+  .item-card span {
+    font-size: 9px;
+  }
+
+  .header-content h1 {
+    font-size: 24px;
+  }
+
+  .header-content p {
+    font-size: 13px;
+  }
+
+  .category-title {
+    font-size: 16px;
+  }
+
+  .footer {
+    flex-direction: column;
+    gap: 8px;
+  }
+}

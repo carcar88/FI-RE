@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rekomendasi Resep</title>
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <div class="back-arrow">
+          <img
+            src="../Assets/Back Arrow.png"
+            alt="Arrow"
+            class="back-arrow"
+            onclick="goBack()" />
+        </div>
+        <h1 class="title">Rekomendasi Resep</h1>
+        <p class="subtitle">Masak dari bahan makanan yang kamu punya yuk!</p>
+      </div>
+
+      <div class="recipe-list">
+        <p
+          id="loadingText"
+          style="text-align: center; color: gray; margin-top: 20px">
+          Menganalisa bahan masakanmu...
+        </p>
+
+        <div
+          id="loadMoreContainer"
+          class="load-more-container"
+          style="display: none; text-align: center; margin: 20px 0 40px 0">
+          <button id="loadMoreBtn" class="btn-load-more">
+            Lihat lebih banyak
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="../Script/rekomendasi.js"></script>
+    <script type="module" src="../Script/recommendation_loader.js"></script>
+    <script type="module" src="../Script/bookmark.js"></script>
+  </body>
+</html>

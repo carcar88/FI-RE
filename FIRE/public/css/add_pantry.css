@@ -1,0 +1,491 @@
+@font-face {
+  font-family: "Montserrat";
+  src: url("../Montserrat/static/Montserrat-Regular.ttf") format("truetype");
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Montserrat";
+  src: url("../Montserrat/static/Montserrat-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+}
+
+@font-face {
+  font-family: "Montserrat";
+  src: url("../Montserrat/static/Montserrat-Bold.ttf") format("truetype");
+  font-weight: 700;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: #fff8f8;
+  font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+}
+
+.mobile-frame {
+  max-width: 100%;
+  width: 100%;
+  margin: 0 auto;
+  background: #fff8f8;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: hidden;
+  border: none;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  padding: 16px;
+  background: transparent;
+}
+
+.back-btn {
+  align-self: flex-start;
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: #d32f2f;
+  cursor: pointer;
+  margin-bottom: 8px;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.back-btn:hover {
+  opacity: 0.8;
+}
+
+.header-text {
+  text-align: left;
+  margin-left: 0;
+}
+
+.header-text h1 {
+  margin: 0;
+  font-size: 28px;
+  color: #b13324;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.header-text p {
+  margin: 0;
+  font-size: 14px;
+  color: #000000;
+}
+
+.content {
+  padding: 16px;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.search-container {
+  display: flex;
+  align-items: center;
+  position: relative;
+  padding: 0;
+  margin: 0 0 16px 0;
+  border-bottom: 2px solid #d9d9d9;
+}
+
+.search-container input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 8px 4px;
+  font-size: 14px;
+  color: #b13324;
+  font-family: "Montserrat", sans-serif;
+}
+
+.search-container input::placeholder {
+  color: #b3b3b3;
+}
+
+.search-btn {
+  width: 24px;
+  height: 24px;
+  background: #d32f2f;
+  border: none;
+  cursor: pointer;
+  mask: url("../Assets/search.png") center / 22px no-repeat;
+  -webkit-mask: url("../Assets/search.png") center / 22px no-repeat;
+  padding: 0;
+  margin-left: 8px;
+}
+
+.category-tabs {
+  display: flex;
+  gap: 8px;
+  padding: 6px 0 12px 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.category-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.category-tabs .tab {
+  flex: 0 0 auto;
+  padding: 8px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  color: #ffffff;
+  background: #e0a154;
+  border: none;
+  font-family: "Montserrat", sans-serif;
+  transition: all 0.3s ease;
+}
+
+.category-tabs .tab.active {
+  background: #e2732e;
+  color: white;
+}
+
+.item-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.item-card {
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 12px;
+  text-align: center;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.item-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.item-card img {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 8px auto;
+}
+
+/* item name: bold 14px */
+.item-card h3 {
+  font-size: 14px;
+  font-weight: 700;
+  margin: 0;
+  color: #333;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1200;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.38);
+  backdrop-filter: blur(1px);
+}
+
+.modal-content {
+  position: relative;
+  width: 88%;
+  max-width: 380px;
+  background: #fff;
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+  text-align: center;
+  z-index: 1300;
+}
+
+.modal-close {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  border: none;
+  background: none;
+  color: #b13324;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.modal-close:hover {
+  opacity: 0.8;
+}
+
+.modal-content img {
+  width: 120px;
+  height: 100px;
+  object-fit: contain;
+  margin: 8px auto;
+}
+
+.modal-content h3 {
+  margin: 4px 0 16px 0;
+  font-size: 16px;
+  color: #3d2a28;
+  font-weight: 600;
+}
+
+.form-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 14px;
+}
+
+.form-label {
+  font-size: 18px;
+  font-weight: 700;
+  color: #3d2a28;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.form-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+}
+
+.qty-row {
+  border-bottom: none;
+}
+
+.qty-row .qty-input {
+  border-bottom: 2px solid #d9d9d9;
+  padding-bottom: 4px;
+  width: 60px;
+}
+
+.purchase-row {
+  border-bottom: none;
+}
+
+.qty-input {
+  width: 60px;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 15px;
+  padding: 4px 0;
+  font-family: "Montserrat", sans-serif;
+  text-align: center;
+}
+
+.qty-input::placeholder {
+  color: #b3b3b3;
+}
+
+.unit-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+  border-bottom: 2px solid #d9d9d9;
+  padding-right: 6px;
+  padding-bottom: 4px;
+  width: 100%;
+  height: 30px;
+}
+
+.unit-display {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+  flex-grow: 1;
+  text-align: left;
+  padding: 4px 0;
+  z-index: 12;
+}
+
+.unit-box select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  border: none;
+  background: transparent;
+  font-size: 14px;
+  padding: 4px 8px;
+  cursor: pointer;
+  outline: none;
+  font-family: "Montserrat", sans-serif;
+
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+
+  color: transparent;
+  background-color: transparent;
+  text-indent: 0;
+  text-shadow: none;
+}
+
+.unit-box select option {
+  background-color: #ffffff;
+  color: #333;
+  padding: 8px 12px;
+  font-family: "Montserrat", sans-serif;
+  font-size: 14px;
+}
+
+.unit-arrow {
+  width: 18px;
+  height: 18px;
+  background: #b13324;
+  mask: url("../Assets/down.png") center / contain no-repeat;
+  -webkit-mask: url("../Assets/down.png") center / contain no-repeat;
+  flex-shrink: 0;
+  padding: 4px;
+  border-radius: 2px;
+
+  pointer-events: none;
+  z-index: 13;
+  position: static;
+  transform: none;
+  display: block;
+}
+
+.unit-arrow:hover,
+.unit-arrow:focus {
+  opacity: 1;
+  outline: none;
+}
+
+.form-controls input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 15px;
+  padding: 4px 0;
+  font-family: "Montserrat", sans-serif;
+  color: #333;
+}
+
+.form-controls input::placeholder {
+  color: #b3b3b3;
+}
+
+.modal-actions {
+  margin-top: 20px;
+}
+
+.save-btn {
+  background: #b13324;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: "Montserrat", sans-serif;
+  transition: all 0.3s ease;
+  width: 100%;
+}
+
+.save-btn:hover {
+  background: #8b0000;
+}
+
+@media (max-width: 768px) {
+  .item-grid {
+    gap: 12px;
+  }
+
+  .item-card {
+    padding: 10px;
+  }
+
+  .item-card img {
+    width: 70px;
+    height: 70px;
+  }
+
+  .item-card h3 {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 640px) {
+  .item-grid {
+    gap: 10px;
+  }
+
+  .item-card {
+    padding: 8px;
+  }
+
+  .item-card img {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 4px;
+  }
+
+  .item-card h3 {
+    font-size: 12px;
+  }
+
+  .header-text h1 {
+    font-size: 24px;
+  }
+
+  .header-text p {
+    font-size: 13px;
+  }
+
+  .search-container input {
+    font-size: 13px;
+  }
+
+  .category-tabs .tab {
+    font-size: 11px;
+    padding: 6px 12px;
+  }
+
+  .modal-content {
+    width: 90%;
+  }
+}

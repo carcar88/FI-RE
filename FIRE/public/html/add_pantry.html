@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Tambahin Bahan</title>
+    <link rel="stylesheet" href="../css/add_pantry.css" />
+    <script type="module" defer src="../Script/add_pantry.js"></script>
+  </head>
+  <body>
+    <div class="mobile-frame">
+      <header class="header">
+        <button href="dashboard.html" class="back-btn" aria-label="Back">
+          <img
+            src="../Assets/Back Arrow.png"
+            alt="Arrow"
+            class="back-arrow"
+            onclick="goBack()" />
+        </button>
+        <div class="header-text">
+          <h1>Tambahin Bahan</h1>
+          <p>Tambahin bahan biar resep makin banyak!</p>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="search-container">
+          <input id="searchInput" type="text" placeholder="Cari bahan..." />
+          <button
+            id="searchBtn"
+            class="search-btn"
+            aria-label="Search"></button>
+        </div>
+ 
+        <nav class="category-tabs" role="tablist" aria-label="Kategori"></nav>
+
+        <section class="items-area" aria-live="polite">
+          <div class="item-grid" id="itemGrid"></div>
+        </section>
+      </main>
+    </div>
+
+    <div
+      id="modal"
+      class="modal hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title">
+      <div class="modal-backdrop"></div>
+      <div class="modal-content" role="document">
+        <button id="modalClose" class="modal-close" aria-label="Close">
+          ✕
+        </button>
+
+        <h2 id="modal-title">Tambah Bahan</h2>
+        <img id="modal-img" alt="" />
+        <h3 id="modal-name">Nama Bahan</h3>
+
+        <div class="form-row">
+          <label class="form-label">Jumlah :</label>
+          <div class="form-controls qty-row">
+            <input
+              id="qty"
+              type="number"
+              min="1"
+              value="1"
+              class="qty-input"
+              placeholder="Quantity" />
+            <div class="unit-box">
+              <span id="selectedUnitDisplay" class="unit-display">Pcs</span>
+
+              <select id="unit" aria-label="Pilih satuan">
+                <option value="Pcs">Pcs</option>
+                <option value="Kg">Kg</option>
+                <option value="Gram">Gram</option>
+                <option value="Pack">Pack</option>
+                <option value="Liter">Liter</option>
+                <option value="ml">ml</option>
+                <option value="Btl">Btl</option>
+                <option value="Buah">Buah</option>
+              </select>
+
+              <span
+                class="unit-arrow"
+                role="button"
+                aria-label="Open unit options"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label class="form-label">Pembelian :</label>
+          <div class="form-controls purchase-row">
+            <input id="purchase-date" type="date" placeholder="__/__/____" />
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button id="modalSave" class="save-btn">Simpan</button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

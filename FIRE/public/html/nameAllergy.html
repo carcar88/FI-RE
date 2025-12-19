@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FI:RE - Selamat Datang</title>
+    <link rel="stylesheet" href="../css/nameAllergy.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <div class="logo">
+          <img
+            src="../Assets/logoririn-removebg-preview.png"
+            alt="FI:RE Logo"
+            class="fire-icon" />
+          <span class="brand-name">FI:RE</span>
+        </div>
+        <h1>Selamat Datang!</h1>
+        <p>
+          Yuk kenalan dengan Fridge! Temanmu dalam menata stok<br />dan resep
+          setiap hari
+        </p>
+      </div>
+
+      <div class="form-container">
+        <form id="allergyForm" action="dashboard.html" method="get">
+          <div class="form-group">
+            <label for="name">Mau dipanggil apa?</label>
+            <select id="title" name="title" class="title-select">
+              <option value="Fam">Fam.</option>
+              <option value="Bro">Tn.</option>
+              <option value="Sis">Ny.</option>
+              <option value="Kak">Nn.</option>
+            </select>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              placeholder="Nama anda atau keluarga" />
+          </div>
+
+          <div class="form-group">
+            <label>Punya alergi atau intoleransi apa?</label>
+            <div class="tag-group">
+              <label class="tag-label">
+                <input
+                  type="checkbox"
+                  name="allergy"
+                  value="tidak-ada"
+                  id="no-allergy" />
+                <span class="tag">Tidak ada</span>
+              </label>
+
+              <label class="tag-label">
+                <input
+                  type="checkbox"
+                  name="allergy"
+                  value="produk_susu"
+                  class="allergy-item" />
+                <span class="tag">Produk Susu</span>
+              </label>
+              <label class="tag-label">
+                <input
+                  type="checkbox"
+                  name="allergy"
+                  value="telur"
+                  class="allergy-item" />
+                <span class="tag">Telur</span>
+              </label>
+              <label class="tag-label">
+                <input
+                  type="checkbox"
+                  name="allergy"
+                  value="ikan"
+                  class="allergy-item" />
+                <span class="tag">Ikan</span>
+              </label>
+              <label class="tag-label">
+                <input
+                  type="checkbox"
+                  name="allergy"
+                  value="seafood"
+                  class="allergy-item" />
+                <span class="tag">Seafood (Udang/Kepiting)</span>
+              </label>
+              <label class="tag-label">
+                <input
+                  type="checkbox"
+                  name="allergy"
+                  value="kacang_tanah"
+                  class="allergy-item" />
+                <span class="tag">Kacang Tanah</span>
+              </label>
+              <label class="tag-label">
+                <input
+                  type="checkbox"
+                  name="allergy"
+                  value="kacang-pohon"
+                  class="allergy-item" />
+                <span class="tag">Kacang Pohon</span>
+              </label>
+              <label class="tag-label">
+                <input
+                  type="checkbox"
+                  name="allergy"
+                  value="gandum"
+                  class="allergy-item" />
+                <span class="tag">Gandum / Gluten</span>
+              </label>
+              <label class="tag-label">
+                <input
+                  type="checkbox"
+                  name="allergy"
+                  value="kedelai"
+                  class="allergy-item" />
+                <span class="tag">Kedelai</span>
+              </label>
+              <label class="tag-label">
+                <input
+                  type="checkbox"
+                  name="allergy"
+                  value="wijen"
+                  class="allergy-item" />
+                <span class="tag">Wijen</span>
+              </label>
+            </div>
+          </div>
+
+          <button
+            href="dashboard.html"
+            type="submit"
+            id="submit-button"
+            class="btn-submit">
+            Selanjutnya
+          </button>
+        </form>
+      </div>
+    </div>
+    <script type="module" src="../Script/firebase-init.js"></script>
+    <script type="module" src="../Script/nameAllergy.js"></script>
+  </body>
+</html>

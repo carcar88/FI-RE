@@ -1,0 +1,286 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #fff8f8;
+  display: flex;
+  justify-content: center;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  min-height: 100vh;
+  padding: 25px 20px 60px;
+}
+
+.container {
+  width: 100%;
+  max-width: 100%;
+  background: #fff8f8;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.08);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Header */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.fire-icon {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+}
+
+.brand-name {
+  font-size: 26px;
+  font-weight: 700;
+  color: #a83228;
+}
+
+.greeting {
+  margin-top: 10px;
+  font-size: 24px;
+  font-weight: 700;
+  color: #111;
+}
+
+.greeting span {
+  color: #a83228;
+}
+
+.subtitle {
+  margin-top: 4px;
+  color: #444;
+  font-size: 14px;
+}
+
+/* Category Grid */
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.category-card {
+  background: white;
+  padding: 10px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(0, 0, 0, 0.03);
+  cursor: pointer;
+}
+
+.category-icon {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  text-align: center;
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+}
+
+.category-title {
+  margin-top: 6px;
+  font-size: 12px;
+  color: #8b8c89;
+  font-weight: 600;
+}
+
+.category-items {
+  margin-top: 2px;
+  font-size: 11px;
+  color: #c9724a;
+  font-weight: 700;
+}
+
+/* Section Title */
+.section-title {
+  margin-top: 26px;
+  margin-bottom: 8px;
+  color: #a83228;
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 0.4px;
+}
+
+/* Recommendation Section */
+.recommendation-section {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border: 1px solid #f0f0f0;
+  padding: 15px;
+  margin-top: 15px;
+}
+
+.recipe-item {
+  display: flex;
+  padding: 15px 20px;
+  border-bottom: 1px solid #eee;
+  cursor: pointer;
+  background-color: white;
+  margin: 0 10px 10px 10px;
+  border-radius: 8px;
+}
+
+.recipe-image {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-right: 15px;
+}
+
+.recipe-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.recipe-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.recipe-title {
+  font-size: 18px;
+  font-weight: bold;
+  color: #333;
+  margin: 0;
+  flex: 1;
+  line-height: 1.4;
+}
+
+.bookmark-icon {
+  width: 24px;
+  height: 24px;
+  margin-left: 10px;
+  cursor: pointer;
+}
+
+.recipe-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.recipe-status.lengkap {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  color: #377234;
+  gap: 5px;
+}
+
+.recipe-status.kurang {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  color: #fda100;
+  gap: 5px;
+}
+
+.recipe-status.kosong {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  color: #f44c38;
+  gap: 5px;
+}
+
+a:hover,
+a:visited,
+a:active,
+a:link {
+  text-decoration: none;
+}
+
+.button-container {
+  display: flex;
+  justify-content: center; /* This aligns the child to the right */
+  padding: 0px; /* Optional spacing from the edge */
+}
+
+/* 2. The Button Styles (Same as before) */
+.view-more-btn,
+.view-more-btn:visited {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  font-family: sans-serif;
+  font-size: 12px;
+  color: #b13324;
+  background-color: transparent;
+  border: 1px solid #b13324;
+  border-radius: 3px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.view-more-btn:hover {
+  background-color: #b13324;
+  color: white;
+}
+
+.arrow {
+  margin-left: 5px;
+  font-size: 1.1em;
+}
+
+.arrow-icon {
+  width: 20px;
+  height: 20px;
+  opacity: 0.5;
+}
+
+/* Menu Section */
+.bottom-menu {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.menu-card {
+  width: 100px;
+  background: white;
+  padding: 12px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(0, 0, 0, 0.03);
+  cursor: pointer;
+}
+
+.menu-icon {
+  width: 70px;
+  height: 70px;
+  object-fit: contain;
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+}
+
+.menu-name {
+  margin-top: 6px;
+  font-size: 13px;
+  color: #c9724a;
+  font-weight: 700;
+}
